@@ -15,6 +15,13 @@ The OBC provisioner name found in the storage class by default includes the oper
 !!! Note
     Changing the prefix is not supported on existing clusters. This may impact the function of existing OBCs.
 
+## Multisite provisioning
+
+In an [RGW multisite configuration](ceph-object-multisite.md), Ceph creates RGW users in the master
+zone of the realm's master zone group. When an OBC requires a new RGW user, its StorageClass must
+select a `CephObjectStore` whose Admin Ops endpoint reaches that zone. If the endpoint reaches a
+secondary zone, user creation can fail with `AccessDenied` and the claim can remain pending.
+
 ## Example
 
 ### OBC Custom Resource
